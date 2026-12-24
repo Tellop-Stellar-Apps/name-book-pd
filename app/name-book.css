@@ -1,0 +1,656 @@
+/*
+ * The look of Name Book: an old telephone directory. Black ink on butter
+ * paper, tight columns, and red index tabs. Red marks a letter and a wallet's
+ * own name; green marks a name that is free.
+ */
+
+.book {
+  display: grid;
+  gap: 1.75rem;
+  max-width: 90rem;
+  margin: 0 auto;
+  padding: 1.5rem clamp(1rem, 3vw, 2.75rem) 3rem;
+}
+
+.book :is(h1, h2, h3, p, ul, ol) {
+  margin: 0;
+}
+
+.book :is(h1, h2, h3) {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+
+.book :is(p, li) {
+  overflow-wrap: anywhere;
+}
+
+.book [data-slot="button"] {
+  height: auto;
+  min-height: 2.5rem;
+  padding: 0.4rem 1rem;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: 1rem;
+}
+
+.book [data-slot="button"][aria-expanded],
+.book .st-note + [data-slot="button"],
+.book .book-buttons > [data-slot="button"]:not(.book-main-button),
+.book-side .st-guide [data-slot="button"] {
+  border-color: var(--input);
+  background: transparent;
+}
+
+.book [data-slot="button"][aria-expanded="true"] {
+  background: var(--secondary);
+}
+
+.book .book-main-button {
+  min-height: 3rem;
+  padding-inline: 1.4rem;
+  font-size: 1.125rem;
+}
+
+.book [data-slot="badge"] {
+  height: auto;
+  padding: 0.2rem 0.6rem;
+  border-color: var(--input);
+  font-size: 0.9375rem;
+}
+
+/* The cover line of the directory. */
+
+.book-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 0.5rem 2rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 0.5rem solid var(--foreground);
+}
+
+.book-head h1 {
+  font-size: clamp(2.75rem, 6vw, 5rem);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+}
+
+.book-head p {
+  max-width: 48ch;
+  font-size: 1.125rem;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.book-missed {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+
+/* The search line, and its answer as a boxed listing. */
+
+.book-ask {
+  display: grid;
+  gap: 1rem;
+}
+
+.book-search label {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: 1.125rem;
+}
+
+.book-search-line {
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+  border-bottom: 3px solid var(--foreground);
+}
+
+.book-search-line:focus-within {
+  border-bottom-color: var(--ring);
+}
+
+.book-search-line [data-slot="input"] {
+  flex: 1 1 auto;
+  height: auto;
+  padding: 0.1rem 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: clamp(2rem, 5vw, 3.75rem);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+.book-search-line [data-slot="input"]::placeholder {
+  color: color-mix(in srgb, var(--muted-foreground) 45%, transparent);
+}
+
+.book-search-line [data-slot="button"] {
+  margin-bottom: 0.6rem;
+}
+
+.book-counts {
+  font-size: 1.125rem;
+}
+
+.book-listing {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 25rem);
+  gap: 1.25rem 2.5rem;
+  padding: 1.25rem 1.5rem 1.4rem;
+  border: 2px solid var(--foreground);
+  border-left-width: 1rem;
+  background: var(--card);
+  color: var(--card-foreground);
+  outline: 1px solid var(--foreground);
+  outline-offset: 3px;
+  scroll-margin: 1rem;
+}
+
+.book-listing[data-state="free"] {
+  border-left-color: var(--chart-2);
+}
+
+.book-listing:is([data-state="ended"], [data-state="not-a-name"], [data-state="reading"]) {
+  border-left-color: var(--chart-3);
+}
+
+.book-listing[data-yours="true"] {
+  border-left-color: var(--chart-1);
+}
+
+.book-listing-main,
+.book-listing-act {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 0.65rem;
+}
+
+.book-listing-act:empty {
+  display: none;
+}
+
+.book-listing h2 {
+  font-size: 1.5rem;
+  line-height: 1.1;
+}
+
+.book-state {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: clamp(2.5rem, 5vw, 3.75rem);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+
+.book-listing .st-address {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 1.1875rem;
+  font-weight: 700;
+}
+
+.book-first {
+  padding-left: 0.8rem;
+  border-left: 0.25rem solid var(--foreground);
+  font-size: 1.0625rem;
+}
+
+.book-form {
+  display: grid;
+  justify-items: start;
+  gap: 0.55rem;
+  width: 100%;
+}
+
+.book-form label {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: 1.0625rem;
+}
+
+.book-form [data-slot="input"] {
+  height: 3rem;
+  padding-inline: 0.75rem;
+  border-color: var(--input);
+  background: var(--background);
+  font-size: 1.125rem;
+}
+
+.book-wrong {
+  padding-left: 0.6rem;
+  border-left: 0.25rem solid var(--destructive);
+  font-size: 1rem;
+}
+
+/* The open book: the wallet's own page on the left, the names on the right. */
+
+.book-open {
+  display: grid;
+  grid-template-columns: minmax(0, 24rem) minmax(0, 1fr);
+  border: 1px solid var(--input);
+  background: var(--card);
+  color: var(--card-foreground);
+  box-shadow: var(--shadow);
+}
+
+.book-side {
+  display: grid;
+  align-content: start;
+  gap: 1.5rem;
+  padding: 1.4rem 1.5rem 1.75rem;
+  border-right: 1px solid var(--input);
+  background: linear-gradient(to left, var(--muted), transparent 2.5rem);
+}
+
+/* A cleared network leaves no names: only the wallet's page stays. */
+.book-open:not(:has(.book-paper)) {
+  grid-template-columns: minmax(0, 24rem);
+  justify-self: start;
+}
+
+.book-open[data-first="paper"] {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
+}
+
+.book-open[data-first="paper"] .book-side {
+  border-right: 0;
+  border-left: 1px solid var(--input);
+  background: linear-gradient(to right, var(--muted), transparent 2.5rem);
+}
+
+.book-side .st-card {
+  gap: 0.75rem;
+  overflow: visible;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  --card-spacing: 0rem;
+}
+
+.book-side [data-slot="card-description"] {
+  color: var(--muted-foreground);
+}
+
+.book-side :is(h2, .st-card h2) {
+  font-size: 1.5rem;
+  line-height: 1.05;
+}
+
+.book-mine {
+  display: grid;
+  gap: 0.75rem;
+  padding-top: 1.25rem;
+  border-top: 3px solid var(--foreground);
+}
+
+.book-own {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.book-own h3 {
+  justify-self: start;
+  font-size: 2.125rem;
+  line-height: 1.05;
+  text-decoration: underline;
+  text-decoration-color: var(--chart-1);
+  text-decoration-thickness: 0.2em;
+  text-underline-offset: 0.12em;
+}
+
+.book .book-buttons > [data-slot="button"],
+.book .book-buttons .book-main-button {
+  min-height: 2.75rem;
+  padding-inline: 1rem;
+  font-size: 1rem;
+}
+
+.book-side .st-wallet-balance {
+  font-size: 1.625rem;
+}
+
+.book-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.book-panel {
+  display: grid;
+  justify-items: start;
+  gap: 0.65rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--input);
+  background: var(--muted);
+}
+
+.book-panel[data-waiting] {
+  border-left: 0.5rem solid var(--chart-2);
+}
+
+.book-days {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.book-days p {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+}
+
+.book-days-marks {
+  display: flex;
+  gap: 2px;
+  height: 1.25rem;
+}
+
+.book-days-marks i {
+  flex: 1 1 0;
+  border: 1px solid var(--foreground);
+}
+
+.book-days-marks i[data-day="kept"] {
+  background: var(--foreground);
+}
+
+.book-days-marks i[data-day="last"] {
+  border-color: var(--chart-1);
+  background: var(--chart-1);
+}
+
+/* A page of names. */
+
+.book-paper {
+  display: grid;
+  align-content: space-between;
+  gap: 2rem;
+  min-width: 0;
+  padding: 1.4rem 1.75rem 1.5rem;
+}
+
+.book-latest {
+  display: grid;
+  gap: 1rem;
+  min-height: 15rem;
+  align-content: start;
+}
+
+.book-latest > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+  min-height: 2.5rem;
+}
+
+.book-latest h2 {
+  font-size: 1.875rem;
+  line-height: 1;
+}
+
+.book-blank {
+  font-size: 1.125rem;
+}
+
+.book-tabs {
+  display: flex;
+  gap: 2px;
+  border-bottom: 3px solid var(--foreground);
+}
+
+.book-tabs > * {
+  flex: 1 1 0;
+  padding: 0.3rem 0;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: 1.0625rem;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+}
+
+.book-tabs a {
+  background: var(--sidebar-primary);
+  color: var(--sidebar-primary-foreground);
+}
+
+.book-tabs a:hover {
+  background: var(--sidebar-accent);
+  color: var(--sidebar-accent-foreground);
+}
+
+.book-tabs a:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.book-tabs span {
+  color: var(--muted-foreground);
+}
+
+.book-range {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--foreground);
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: 1rem;
+}
+
+.book-columns {
+  padding-top: 0.9rem;
+  columns: 3 15.5rem;
+  column-gap: 1.75rem;
+  column-rule: 1px solid var(--border);
+}
+
+.book-letter {
+  margin-bottom: 0.9rem;
+}
+
+.book-letter h3 {
+  /* A box of its own: only such a one can be kept with the first name under it. */
+  display: block;
+  width: fit-content;
+  min-width: 1.75rem;
+  margin-bottom: 0.2rem;
+  padding: 0.1rem 0.4rem 0.2rem;
+  background: var(--sidebar-primary);
+  color: var(--sidebar-primary-foreground);
+  font-size: 1.125rem;
+  line-height: 1.2;
+  text-align: center;
+  break-after: avoid;
+  scroll-margin: 2rem;
+}
+
+.book-letter h3:target {
+  outline: 3px solid var(--foreground);
+  outline-offset: 2px;
+}
+
+.book-letter ul {
+  padding: 0;
+  list-style: none;
+}
+
+.book-letter li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  break-inside: avoid;
+}
+
+.book-letter li > i {
+  flex: 1 1 0.75rem;
+  min-width: 0.75rem;
+  border-bottom: 2px dotted var(--input);
+}
+
+.book-letter li > span {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.book-letter li:not([data-state="running"]) > span {
+  color: var(--muted-foreground);
+  font-style: italic;
+}
+
+.book .book-letter .book-name {
+  flex: 0 1 auto;
+  min-height: 0;
+  padding: 0.28rem 0;
+  border: 0;
+  color: var(--foreground);
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.book-letter li:not([data-state="running"]) .book-name {
+  color: var(--muted-foreground);
+}
+
+.book-letter li[data-yours="true"] .book-name {
+  text-decoration: underline;
+  text-decoration-color: var(--chart-1);
+  text-decoration-thickness: 0.2em;
+}
+
+.book-paper > div:last-child:not(.book-page) {
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border);
+}
+
+/* What a name does not say. */
+
+.book-know {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.book-know h2 {
+  font-size: 1.5rem;
+}
+
+.book-know ul {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem 1.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.book-know li {
+  padding-top: 0.7rem;
+  border-top: 3px solid var(--foreground);
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+
+@media (max-width: 68rem) {
+  .book-know ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .book-listing {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 54rem) {
+  .book {
+    gap: 1.25rem;
+    padding-top: 1rem;
+  }
+
+  .book-head {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding-bottom: 0.7rem;
+  }
+
+  .book-head p {
+    grid-column: 1 / -1;
+    order: 1;
+    font-size: 1.0625rem;
+  }
+
+  .book-open,
+  .book-open[data-first="paper"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .book-side,
+  .book-open[data-first="paper"] .book-side {
+    padding: 1.2rem 1.1rem 1.4rem;
+    border-width: 0 0 1px;
+    border-bottom: 1px solid var(--input);
+    background: transparent;
+  }
+
+  .book-open[data-first="paper"] .book-side {
+    border-width: 1px 0 0;
+    border-top: 1px solid var(--input);
+  }
+
+  .book-paper {
+    padding: 1.2rem 1.1rem 1.4rem;
+  }
+
+  .book-listing {
+    padding: 1rem 1rem 1.15rem;
+    border-left-width: 0.6rem;
+  }
+
+  .book-tabs {
+    display: grid;
+    grid-template-columns: repeat(13, minmax(0, 1fr));
+  }
+
+  .book-tabs > * {
+    padding: 0.55rem 0;
+  }
+
+  .book .book-letter .book-name {
+    padding-block: 0.55rem;
+  }
+}
+
+@media (max-width: 34rem) {
+  .book-search-line {
+    display: grid;
+    gap: 0;
+    border-bottom: 0;
+  }
+
+  .book-search-line [data-slot="input"] {
+    border-bottom: 3px solid var(--foreground);
+  }
+
+  .book-search-line [data-slot="button"] {
+    width: 100%;
+    margin: 0.75rem 0 0;
+  }
+
+  .book-know ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

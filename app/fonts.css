@@ -1,0 +1,89 @@
+/*
+ * How this app is set. This store app ships its own type: Libre Franklin + Source Serif 4.
+ *
+ * The shape is the one Tellop writes when a look is approved, so Tellop replaces
+ * this file whole the next time the person changes the look. The font files live
+ * under public/fonts with their licences, and they are read from there - nothing
+ * here reaches the network at any point.
+ *
+ * --display-weight is the one weight the heading face was actually shipped at.
+ * Set headings with it: a browser asked for a weight nobody shipped draws a
+ * smeared imitation of one instead of saying it has not got it.
+ */
+
+@font-face {
+  font-family: "Libre Franklin";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url("/fonts/libre-franklin/libre-franklin-latin-700-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Libre Franklin";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url("/fonts/libre-franklin/libre-franklin-latin-ext-700-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("/fonts/source-serif-4/source-serif-4-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("/fonts/source-serif-4/source-serif-4-latin-ext-400-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url("/fonts/source-serif-4/source-serif-4-latin-700-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url("/fonts/source-serif-4/source-serif-4-latin-ext-700-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  --reading: 16px;
+  --font-display: "Libre Franklin", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --display-weight: 700;
+  --font-body: "Source Serif 4", ui-serif, Georgia, "Times New Roman", serif;
+  --display-tracking: -0.035;
+  --display-leading: 0.92;
+}
+
+/*
+ * The heading settings of this look's type system: how anything set in
+ * font-heading is spaced, leaded and slanted, unless a class on it says otherwise.
+ */
+@layer theme, base;
+
+@layer base {
+  .font-heading {
+    --tw-leading: max(calc(var(--display-leading) * 1em), min(1.4em, calc(0.2em + 28.8px)));
+    line-height: var(--tw-leading);
+    letter-spacing: max(calc(var(--display-tracking) * 1em), min(0px, calc(var(--display-tracking) * (2em - 48px))));
+  }
+}

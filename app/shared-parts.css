@@ -1,0 +1,171 @@
+/*
+ * The parts every page of this app shares: the wallet card, the line that says
+ * how a change ended, an address to copy. Colours and type come from
+ * `tokens.css` and `fonts.css`; the app gives these parts its own look by
+ * changing the rules here.
+ */
+
+.st-quiet {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.st-link {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.st-note {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 0.55rem;
+  max-width: 100%;
+  padding: 0.6rem 0.85rem 0.6rem 0.7rem;
+  border-left: 0.25rem solid var(--primary);
+  border-radius: var(--radius);
+  background: var(--muted);
+  color: var(--foreground);
+}
+
+.st-note > svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.05rem;
+}
+
+.st-note[data-kind="refused"] {
+  border-left-color: var(--destructive);
+}
+
+.st-note[data-kind="refused"] > svg {
+  color: var(--destructive);
+}
+
+.st-note[data-kind="flag"] {
+  border-left-color: var(--chart-2);
+}
+
+.st-done,
+.st-alert,
+.st-flag {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.st-copied {
+  font-size: 0.9375rem;
+}
+
+.st-address {
+  margin: 0;
+  max-width: 100%;
+  padding: 0.55rem 0.75rem;
+  border: 1px dashed var(--input);
+  border-radius: var(--radius);
+  background: var(--muted);
+  color: var(--foreground);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.st-card {
+  gap: 1rem;
+  padding-block: 1.4rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  font-size: 1rem;
+  --card-spacing: 1.4rem;
+}
+
+.st-card [data-slot="card-header"] {
+  gap: 0.45rem;
+}
+
+.st-card [data-slot="card-title"] :is(h2, h3) {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: 1.625rem;
+  line-height: 1.05;
+}
+
+.st-card [data-slot="card-description"] {
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.st-wallet-facts {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0;
+}
+
+.st-wallet-facts dt {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.st-wallet-facts dd {
+  margin: 0 0 0.6rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.st-wallet-facts dd:last-child {
+  margin-bottom: 0;
+}
+
+.st-wallet-facts dt:has(+ dd:empty),
+.st-wallet-facts dd:empty {
+  display: none;
+}
+
+.st-wallet-balance {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: 2rem;
+  line-height: 1.05;
+}
+
+.st-wallet-balance [role="status"] {
+  font-family: var(--font-body);
+  font-size: 1rem;
+}
+
+.st-guide {
+  display: grid;
+  gap: 1rem;
+}
+
+.st-guide h2 {
+  margin: 0;
+}
+
+.st-guide-values {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0;
+  padding-left: 1.4rem;
+}
+
+.st-guide-values h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.st-guide-values p {
+  margin: 0 0 0.5rem;
+  max-width: 62ch;
+}
